@@ -7,7 +7,7 @@
   'use strict';
   const DEFAULTS = Object.freeze({
     schemaVersion: 1,
-    groom: '', bride: '', date: '', welcomeTime: '', ceremonyTime: '', banquetTime: '',
+    groom: '', bride: '', date: '', lunarDate: '', showLunarDate: true, welcomeTime: '', ceremonyTime: '', banquetTime: '',
     city: '', venue: '', hall: '', address: '', mapUrl: '', contactName: '', contactPhone: '',
     siteTitle: '囍逢良辰 · 婚礼请帖', headlineLine1: '良辰已许', headlineLine2: '邀你同喜',
     subtitle: '把爱写进岁月，\n把你写进我们的婚礼。',
@@ -18,7 +18,7 @@
     themeColor: '#8c2535', showDraftBadge: true, musicEnabled: true,
     coverImage: '', photoUrls: Object.freeze([]), musicUrl: ''
   });
-  const LIMITS = {groom:30,bride:30,city:60,venue:120,hall:60,address:240,contactName:30,contactPhone:32,siteTitle:72,headlineLine1:8,headlineLine2:8,subtitle:180,invitationSalutation:60,invitationText:2000,closingTitle:40,closingText:240,mapUrl:2000,coverImage:1500,musicUrl:1500,date:10,welcomeTime:5,ceremonyTime:5,banquetTime:5};
+  const LIMITS = {groom:30,bride:30,city:60,venue:120,hall:60,address:240,contactName:30,contactPhone:32,siteTitle:72,headlineLine1:8,headlineLine2:8,subtitle:180,invitationSalutation:60,invitationText:2000,closingTitle:40,closingText:240,mapUrl:2000,coverImage:1500,musicUrl:1500,date:10,lunarDate:40,welcomeTime:5,ceremonyTime:5,banquetTime:5};
   const isRecord = value => value !== null && typeof value === 'object' && !Array.isArray(value);
   function isValidDate(value) {
     if (typeof value !== 'string') return false;
@@ -48,6 +48,7 @@
     }
     result.themeColor = typeof source.themeColor === 'string' && /^#[\da-f]{6}$/i.test(source.themeColor) ? source.themeColor.toLowerCase() : DEFAULTS.themeColor;
     result.showDraftBadge = typeof source.showDraftBadge === 'boolean' ? source.showDraftBadge : DEFAULTS.showDraftBadge;
+    result.showLunarDate = typeof source.showLunarDate === 'boolean' ? source.showLunarDate : DEFAULTS.showLunarDate;
     result.musicEnabled = typeof source.musicEnabled === 'boolean' ? source.musicEnabled : DEFAULTS.musicEnabled;
     result.photoUrls = Array.isArray(source.photoUrls) ? source.photoUrls.filter(v => typeof v === 'string').map(v => v.trim()).filter(v => v && isSafeUrl(v)).slice(0,6) : [];
     for (const key of ['mapUrl','coverImage','musicUrl']) if (!isSafeUrl(result[key],key === 'mapUrl')) result[key] = '';
@@ -68,7 +69,7 @@
     if (raw.photoUrls !== undefined && (!Array.isArray(raw.photoUrls) || raw.photoUrls.length > 6 || raw.photoUrls.some(v => typeof v !== 'string' || !isSafeUrl(v)))) errors.push('相册最多添加 6 张照片，每行填写一个 HTTPS 地址或相对路径。');
     if (raw.themeColor !== undefined && (typeof raw.themeColor !== 'string' || !/^#[\da-f]{6}$/i.test(raw.themeColor))) errors.push('主题色应为六位十六进制颜色，例如 #8c2535。');
     if (typeof raw.contactPhone === 'string' && raw.contactPhone && !/^[+\d ()-]{6,32}$/.test(raw.contactPhone)) errors.push('联系电话请只填写数字、加号、空格、括号或短横线。');
-    for (const key of ['showDraftBadge','musicEnabled']) if (raw[key] !== undefined && typeof raw[key] !== 'boolean') errors.push(`${key} 必须为 true 或 false。`);
+    for (const key of ['showDraftBadge','musicEnabled','showLunarDate']) if (raw[key] !== undefined && typeof raw[key] !== 'boolean') errors.push(`${key} 必须为 true 或 false。`);
     const ready = normalize(raw);
     if (raw.showDraftBadge === false && (!ready.groom || !ready.bride || !isValidDate(ready.date) || !ready.venue)) errors.push('关闭初稿提示前，请补齐新人姓名、婚礼日期与酒店名称。');
     return errors;

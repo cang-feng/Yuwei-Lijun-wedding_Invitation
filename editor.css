@@ -9,3 +9,5 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 
 @media(min-width:961px){.phone-frame iframe{height:min(690px,calc(100dvh - 260px));min-height:420px}}
+
+.lunar-field output{display:flex;align-items:center;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:4px;background:#f7eee7;color:var(--red);font-size:16px;line-height:1.6;overflow-wrap:anywhere}.lunar-options .check-field{margin-top:0}.lunar-custom{margin-top:13px;border-top:1px solid #eadcd4;padding-top:10px}.lunar-custom summary{font-size:14px;color:var(--red);cursor:pointer;width:fit-content;padding:3px 0}.lunar-custom>.field{margin-top:13px}.lunar-custom summary:focus-visible{outline:2px solid var(--red);outline-offset:4px}@media(max-width:600px){.header-links{gap:11px}.header-links a{font-size:12px}.editor-brand{font-size:18px}}

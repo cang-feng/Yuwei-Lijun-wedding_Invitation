@@ -68,6 +68,9 @@ function render(raw) {
   const venue=[wedding.venue,wedding.hall].filter(Boolean).join(' · ')||'酒店及宴会厅待填写';
   const values={groom,bride,venue,address:wedding.address||'城市与详细地址待填写',cityLabel:wedding.city||'婚礼城市待填写',brandTitle:(wedding.siteTitle.split('·')[0].trim()||'囍逢良辰'),headlineLine1:wedding.headlineLine1||Utils.DEFAULTS.headlineLine1,headlineLine2:wedding.headlineLine2||Utils.DEFAULTS.headlineLine2,subtitle:wedding.subtitle,invitationSalutation:wedding.invitationSalutation||Utils.DEFAULTS.invitationSalutation,closingTitle:wedding.closingTitle||Utils.DEFAULTS.closingTitle,closingText:wedding.closingText};
   Object.entries(values).forEach(([key,value])=>field(key,value));
+  const lunarText=window.WeddingLunar ? window.WeddingLunar.resolveLunarDate(wedding) : wedding.showLunarDate ? wedding.lunarDate : '';
+  field('lunarLabel',lunarText ? `农历 ${lunarText.replace(/^农历\s*/, '')}` : '');
+  document.querySelectorAll('[data-lunar-line]').forEach(element=>{element.hidden=!lunarText;});
   $('.couple-names').setAttribute('aria-label',`${groom}与${bride}`);
   $('#hero-title').classList.toggle('compact',Math.max([...values.headlineLine1].length,[...values.headlineLine2].length)>4);
   document.title=wedding.siteTitle||Utils.DEFAULTS.siteTitle;

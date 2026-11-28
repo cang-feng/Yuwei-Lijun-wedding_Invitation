@@ -10,13 +10,14 @@
   <link rel="stylesheet" href="editor.css">
   <script src="config.js" defer></script>
   <script src="config-utils.js" defer></script>
+  <script src="lunar.js" defer></script>
   <script src="editor.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#editor-form">跳到编辑表单</a>
   <header class="editor-header">
     <a class="editor-brand" href="index.html" target="_blank" rel="noopener"><span class="brand-seal" aria-hidden="true">囍</span><span>囍逢良辰<small>我们的请帖编辑室</small></span></a>
-    <div class="header-links"><a href="#publish-help">上传步骤</a><a href="index.html" target="_blank" rel="noopener">打开请帖</a></div>
+    <div class="header-links"><a href="#publish-help">上传步骤</a><a href="admin.html" target="_blank" rel="noopener">宾客管理</a><a href="index.html" target="_blank" rel="noopener">打开请帖</a></div>
   </header>
 
   <main class="editor-shell">
@@ -38,7 +39,9 @@
             <div class="field-grid">
               <label class="field">新郎姓名<input name="groom" data-config="groom" type="text" autocomplete="off" placeholder="填写新郎姓名" maxlength="30"></label>
               <label class="field">新娘姓名<input name="bride" data-config="bride" type="text" autocomplete="off" placeholder="填写新娘姓名" maxlength="30"></label>
-              <label class="field field-wide">婚礼日期<span class="field-help">公历日期，北京时间</span><input name="date" data-config="date" type="date"></label>
+              <label class="field">婚礼日期（公历）<span class="field-help">公历日期，北京时间</span><input name="date" data-config="date" type="date"></label>
+              <div class="field lunar-field"><label for="lunar-auto">婚礼日期（农历）</label><span class="field-help">随公历日期自动换算</span><output id="lunar-auto" aria-live="polite">选择公历日期后显示</output></div>
+              <div class="field-wide lunar-options"><label class="check-field"><input name="showLunarDate" data-config="showLunarDate" type="checkbox"><span>在请帖中显示农历<small id="lunar-status">公历和农历会一起显示。</small></span></label><details class="lunar-custom"><summary>手动调整农历文字</summary><label class="field">自定义农历日期<span class="field-help">留空使用自动换算；也可填写你希望展示的完整农历日期。</span><input name="lunarDate" data-config="lunarDate" type="text" maxlength="40" placeholder="例如：丙午年腊月廿三"></label></details></div>
             </div>
             <div class="field-grid time-grid"><label class="field">迎宾时间<input name="welcomeTime" data-config="welcomeTime" type="time" step="60"></label><label class="field">仪式时间<input name="ceremonyTime" data-config="ceremonyTime" type="time" step="60"></label><label class="field">开席时间<input name="banquetTime" data-config="banquetTime" type="time" step="60"></label></div>
             <label class="check-field"><input name="showDraftBadge" data-config="showDraftBadge" type="checkbox"><span>显示“设计初稿”提示<small>婚礼信息确认后，可以取消勾选。</small></span></label>

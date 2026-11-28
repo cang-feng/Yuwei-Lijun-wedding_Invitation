@@ -16,9 +16,14 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/wedding-serif.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="guestbook.css">
   <script src="config.js" defer></script>
   <script src="config-utils.js" defer></script>
+  <script src="lunar.js" defer></script>
   <script src="script.js" defer></script>
+  <script src="backend-config.js" defer></script>
+  <script src="backend-client.js" defer></script>
+  <script src="guestbook.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳至请帖正文</a>
@@ -43,6 +48,7 @@
         <p class="hero-poem" data-field="subtitle">把爱写进岁月，<br>把你写进我们的婚礼。</p>
         <div class="couple-names" aria-label="新人姓名待填写"><span data-field="groom">新郎姓名</span><em>&amp;</em><span data-field="bride">新娘姓名</span></div>
         <p class="hero-details"><span data-field="dateLabel">婚礼日期待填写</span><span class="detail-divider" aria-hidden="true"></span><span data-field="cityLabel">婚礼城市待填写</span></p>
+        <p class="hero-lunar" data-lunar-line hidden><span data-field="lunarLabel"></span></p>
         <button class="button button-red open-letter" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 6 9 7 9-7"/></svg>拆开这封邀请</button>
         <p class="hero-footnote">TOGETHER WITH YOU, IT'S A BEAUTIFUL DAY.</p>
       </div>
@@ -79,7 +85,7 @@
       <div class="section-shell">
         <div class="section-heading"><div><p class="eyebrow">A DAY TO REMEMBER</p><h2 id="celebration-title">把这一天，留给相聚。</h2></div><p class="section-note">从一句“好久不见”，<br>到举杯时的“新婚快乐”。</p></div>
         <div class="day-overview">
-          <div class="date-card"><span class="date-card-kicker">OUR WEDDING DAY</span><span class="date-card-main" data-field="dateCard">良辰待定</span><span class="date-card-caption" data-field="dateLabel">婚礼日期待填写</span><div class="date-card-ornament" aria-hidden="true">❧</div></div>
+          <div class="date-card"><span class="date-card-kicker">OUR WEDDING DAY</span><span class="date-card-main" data-field="dateCard">良辰待定</span><span class="date-card-caption" data-field="dateLabel">婚礼日期待填写</span><span class="date-card-lunar" data-field="lunarLabel" data-lunar-line hidden></span><div class="date-card-ornament" aria-hidden="true">❧</div></div>
           <div class="schedule">
             <div class="schedule-note"><span>婚礼流程</span><small>流程示意 · 具体安排待确认</small></div>
             <div class="schedule-row"><div class="schedule-icon" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M9 34V19a11 11 0 0 1 22 0v15M5 34h30M14 34V20a6 6 0 0 1 12 0v14M20 4v4M4 14l5 2M36 14l-5 2"/></svg></div><div><h3>迎宾相聚</h3><p>久别重逢，让拥抱先于祝福。</p></div><span class="schedule-time">时间待定</span></div>
@@ -103,12 +109,13 @@
     <section class="gallery-section section-shell" id="gallery" aria-labelledby="gallery-title" hidden><p class="eyebrow">OUR MOMENTS</p><h2 id="gallery-title">把这一刻，珍藏。</h2><div class="photo-gallery" id="photo-gallery"></div></section>
 
     <section class="closing-section" aria-labelledby="closing-title"><div class="closing-flower" aria-hidden="true">❦</div><p class="eyebrow">WITH LOVE, ALWAYS</p><h2 id="closing-title" data-field="closingTitle">喜悦有你，更添圆满。</h2><p data-field="closingText">我们想把这一天的温柔与热闹，都与你分享。</p><button class="button button-paper open-letter" type="button">请收下我们的邀请</button><div class="closing-names"><span data-field="groom">新郎姓名</span><em>&amp;</em><span data-field="bride">新娘姓名</span></div></section>
+    <section id="guestbook" aria-label="宾客祝福与出席登记"></section>
   </main>
   <footer class="site-footer"><span>囍逢良辰 · 婚礼邀请</span><button type="button" id="share-button">复制请帖链接</button><span>一封喜帖，一份心意。</span></footer>
   <nav class="mobile-nav" aria-label="手机快捷导航"><a href="#home">喜帖</a><a href="#celebration">时间</a><a href="#location">地点</a><button type="button" class="open-letter">邀你同喜</button></nav>
 
   <dialog id="letter-dialog" aria-labelledby="dialog-title">
-    <div class="dialog-paper"><button class="dialog-close" type="button" aria-label="关闭邀请函"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button><span class="dialog-seal" aria-hidden="true">囍</span><p class="eyebrow">A LETTER FOR YOU</p><h2 id="dialog-title">良辰有约，喜事相邀。</h2><p class="dialog-greeting" data-field="invitationSalutation">亲爱的家人、朋友：</p><div class="dialog-body" data-invitation-body></div><div class="dialog-signature"><span data-field="groom">新郎姓名</span><em>&amp;</em><span data-field="bride">新娘姓名</span><small>敬邀</small></div><p class="dialog-detail"><span data-field="dateLabel">婚礼日期待填写</span><br><span data-field="venue">酒店及宴会厅待填写</span></p><button type="button" class="button button-red" id="view-arrangements">查看婚礼安排</button></div>
+    <div class="dialog-paper"><button class="dialog-close" type="button" aria-label="关闭邀请函"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button><span class="dialog-seal" aria-hidden="true">囍</span><p class="eyebrow">A LETTER FOR YOU</p><h2 id="dialog-title">良辰有约，喜事相邀。</h2><p class="dialog-greeting" data-field="invitationSalutation">亲爱的家人、朋友：</p><div class="dialog-body" data-invitation-body></div><div class="dialog-signature"><span data-field="groom">新郎姓名</span><em>&amp;</em><span data-field="bride">新娘姓名</span><small>敬邀</small></div><p class="dialog-detail"><span data-field="dateLabel">婚礼日期待填写</span><span class="dialog-lunar" data-field="lunarLabel" data-lunar-line hidden></span><br><span data-field="venue">酒店及宴会厅待填写</span></p><button type="button" class="button button-red" id="view-arrangements">查看婚礼安排</button></div>
   </dialog>
   <noscript><p class="noscript-note">请开启浏览器 JavaScript，以查看完整婚礼信息与邀请函。</p></noscript>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>

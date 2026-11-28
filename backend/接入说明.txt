@@ -1,0 +1,107 @@
+婚礼请帖 v3｜祝福墙、出席登记与管理员后台接入说明
+
+这套网页可以继续放在 GitHub Pages；Supabase 负责保存登记资料、公开脱敏祝福及管理员登录。无需安装 ChatGPT 插件，下面全部在 Supabase 网站和 GitHub 网站手动完成。
+
+当前交付包含后台 SQL、网页连接代码和本地数据库授权测试，尚未连接或部署到你的 Supabase 项目。只有完成下面的接入并实际提交成功后，网页才会正式收集资料。
+
+一、创建独立项目
+
+1. 打开 https://supabase.com/dashboard ，登录或注册自己的控制台账户。
+2. 新建一个专门用于这场婚礼的项目，选择 Free 免费方案所属的组织，填写项目名称和数据库密码，等待初始化完成。
+3. 数据库密码只由你自己保存。本说明不需要你发送密码；它也不是稍后 admin.html 使用的登录密码。
+
+截至 2026-11-28，Supabase 官方免费方案对一周内活动不足的项目可能自动暂停；免费额度、暂停规则和方案可能变化，不保证永久免费或永不暂停。正式发出请帖前、婚礼临近时，请打开控制台检查项目状态；若已暂停，先在项目中点击 Resume project，恢复后再测试登记。不要把创建了免费项目等同于网站一直在线。官方规则见文末来源。
+
+二、建立数据库与公开接口
+
+1. 进入新项目的 SQL Editor，新建查询。
+2. 用记事本或代码编辑器打开本目录的 01-setup.sql，复制全部内容到 SQL Editor，点击 Run。
+3. 确认没有红色错误。脚本建立三张私有表和四个公开 RPC；再次运行不会清空已有登记。
+4. 保持数据 API 的常规 public 暴露设置，不要把 wedding_private 加入 Exposed schemas，也不要手动给 anon/authenticated 开放原表权限。
+
+三、创建你自己的管理员登录用户
+
+1. 在同一个项目打开 Authentication → Users，选择手动新增用户，填写仅你自己使用的邮箱与一个独立密码。
+2. 若新增界面提供 Auto Confirm User／确认用户选项，可以确认自己创建的这个邮箱用户；否则先完成该用户的邮箱确认。
+3. 复制用户列表中这个用户的 UUID（也可能显示为 User UID）。它形如 xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx。
+4. 宾客提交不需要注册账号。项目只供这场婚礼使用时，可以在 Authentication 设置关闭公开新用户注册。
+
+这里创建的是“项目内的 Auth 用户”。admin.html 必须使用它的邮箱和密码；不是 Supabase 控制台账号、GitHub 账号，也不是第一步的数据库密码。
+
+四、只在 SQL 控制台授权管理员
+
+1. 打开本目录的 02-admin.sql。
+2. 把 v_admin_uuid_text 后引号中的“在此替换为管理员用户UUID”替换为第三步复制的 UUID，保留两侧引号。
+3. 将修改后的 SQL 粘贴到 Supabase SQL Editor 并运行。不要在网页表单中粘贴此 SQL。
+4. 若提示 UUID 不存在，请核对是否复制了同一个项目 Authentication → Users 中的用户 ID。
+
+只有进入 wedding_private.admin_users 白名单的 Auth 用户可以调用管理员接口。仅仅成功登录不等于获得管理员权限。需要撤销权限时，可按 02-admin.sql 末尾的注释在 SQL Editor 删除对应白名单条目。
+
+五、填写公开连接信息并上传 GitHub
+
+1. 在项目顶部 Connect 对话框复制 Project URL 和 Publishable key；也可在 Project Settings／Settings → API Keys 找到公开 key。
+2. 公开 key 应以 sb_publishable_ 开头。不要复制 sb_secret_、旧 service_role key、数据库密码或管理员密码。
+3. 打开网站根目录的 backend-config.js，仅替换下面两个空字符串：
+
+window.WEDDING_BACKEND = {
+  url: "https://你的项目标识.supabase.co",
+  publishableKey: "sb_publishable_在这里替换为完整公开key"
+};
+
+4. 首次升级 v3 时，上传压缩包解压后的全部网页文件及 assets 文件夹到 GitHub 仓库根目录，再提交到 Pages 的发布分支。已有完整 v3 时，修改连接信息只需覆盖 backend-config.js 并 Commit。
+5. 等 GitHub Pages 部署完成后，刷新正式请帖。资料编辑仍使用 edit.html 和 config.js；后台连接使用独立的 backend-config.js。
+
+这个公开 key 会随静态网页被看到，这是其设计用途。真正的权限由数据库接口及管理员白名单控制；任何秘密 key 都不应放进 GitHub Pages 文件。
+
+六、验证后再发给亲友
+
+1. 用未登录的普通浏览器打开请帖，提交一条自己知道内容的测试祝福，勾选公开后应自动出现在祝福墙；本版没有额外人工审核步骤。
+2. 再提交一条出席登记，选择不公开留言。公开祝福墙不应显示该登记、完整手机号、出席状态或人数。
+3. 打开正式请帖同目录下的 admin.html，例如：
+   https://cang-feng.github.io/Yuwei-Lijun-wedding_Invitation/admin.html
+   网址按仓库名推导，以实际 Pages 地址为准。
+4. 使用第三步创建的 Auth 用户邮箱和密码登录。应可查看完整资料、出席统计，并删除刚才的测试记录。
+5. 删除后刷新普通浏览器，公开测试祝福应消失。完成检查后退出管理员页面，再发送正式请帖链接。
+
+七、公开范围、删除与实际限制
+
+• 祝福墙仅公开：记录 ID、称呼、服务器打码后的手机号、用户同意公开的留言、提交时间。6–7 位号码至少隐藏中间 3 位；11 位号码例如 138****8000。没有填写手机号时返回空字符串。
+• 完整手机号、是否出席、出席人数和不公开的留言，仅管理员登录并通过白名单检查后可见。出席登记只有勾选公开且留言非空时，留言才进入祝福墙；出席详情不会随之公开。称呼和留言正文会按公开意愿展示，不要在正文另写联系电话。
+• 姓名可为 1–40 个字，留言最多 500 个字；号码规范化后为 6–15 位数字，可带开头加号；出席人数为 1–20，不出席或待定时为 0。
+• 每个规范化后的手机号，10 分钟内最多新增 5 条记录（按当前未删除记录计算）；整场婚礼每分钟最多新增 120 条。超过限制返回 HTTP 429。重复发送同一请求且内容相同，不重复创建记录，也不额外占用次数。
+• 同一 request_id 搭配不同内容会被拒绝，匿名访客不能借此覆盖已有登记。需要改动登记时，联系新人在后台删除后重新提交，或提交新记录并由新人核对。
+• 管理员删除会真实移除正文记录；私有库保留 UUID、不可直接读回原文的 SHA-256 摘要和时间作为幂等回执，不保留第二份姓名、完整手机号或留言。这样旧请求再次重试也不会恢复已删除内容。
+• 这里提供蜜罐和数量限速，没有短信验证码、手机号归属验证或真人身份核验。不同写法、不同号码及分散请求仍可能绕过简单限速；管理员需要处理异常留言。统计 responses 是 RSVP 条数，attending 是确认出席的 RSVP 条数，people 是这些记录人数之和，wishes 是公开祝福条数；它们不自动按手机号去重。
+• GitHub Pages 负责页面，Supabase 负责动态数据。后者暂停、网络不可达或配置错误时，登记和祝福墙会暂时不可用。接入前或连接失败时，不应把界面操作当作资料已被保存。
+
+八、遇到问题时
+
+“后台未连接”：检查 backend-config.js 的两个值，以及 GitHub 是否已部署最新文件。
+“提交失败／接口不存在”：检查 01-setup.sql 是否完整执行、项目是否暂停；不要为排错开放私有表。
+“管理员登录失败”：核对使用的是第三步 Auth 用户、密码及邮箱确认状态。
+“登录后没有管理权限”：核对 02-admin.sql 使用的 UUID 是否正确，且来自同一个项目。
+“操作较频繁”：等限速窗口过去后再试，不需要更换管理员密码或公开 key。
+“旧页面仍存在”：等部署完成，再按 Ctrl+F5 强制刷新。
+
+九、本地测试与验证边界
+
+开发者可以执行：
+  python -m pip install pgserver
+  python tests/backend-authorization.py
+
+也可设置 WEDDING_PG_BIN 指向包含 postgres 和 initdb 的目录。测试只创建临时数据库，结束后清理，不连接 Supabase，不要求任何线上凭据。本次使用 PostgreSQL 16.2 的单用户模式执行了真实 SQL、角色权限和 RLS 测试；测试中的 auth.uid() 由本地模拟请求声明提供，不能代替线上 JWT、Auth 登录、PostgREST 网络和最终项目设置的联调。详细结果见本目录 TEST-RESULTS.json。
+
+官方参考（核验日期：2026-11-28）：
+Supabase 项目与公开 key：
+https://supabase.com/docs/guides/getting-started/api-keys
+Supabase Auth 用户：
+https://supabase.com/docs/guides/auth/users
+数据库函数与 SECURITY DEFINER：
+https://supabase.com/docs/guides/database/functions
+RLS 与权限：
+https://supabase.com/docs/guides/database/postgres/row-level-security
+免费方案与项目暂停：
+https://supabase.com/pricing
+https://supabase.com/docs/guides/platform/free-project-pausing
+PostgREST 自定义 HTTP 状态：
+https://docs.postgrest.org/en/stable/references/errors.html

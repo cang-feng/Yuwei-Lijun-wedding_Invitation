@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#8c2535">
+  <title>宾客与祝福管理 · 囍逢良辰</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="admin.css">
+  <script src="backend-config.js" defer></script>
+  <script src="backend-client.js" defer></script>
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <header class="admin-header"><a class="admin-brand" href="index.html"><span class="admin-seal" aria-hidden="true">囍</span><span>囍逢良辰<small>宾客与祝福管理</small></span></a><div class="admin-header-actions"><a href="index.html" target="_blank" rel="noopener">查看请帖</a><button type="button" id="admin-logout" hidden>退出登录</button></div></header>
+  <main class="admin-shell">
+    <section class="admin-intro"><p class="admin-eyebrow">EVERY WISH, TREASURED</p><h1>亲友的心意，<br>好好珍藏。</h1><p>查看出席回复与祝福，整理席位，也记下每一份心意。</p></section>
+    <p class="admin-service-state" id="admin-service-state" role="status" hidden></p>
+    <section class="admin-login-card" id="admin-login-card" aria-labelledby="login-title"><div class="admin-login-note"><span class="admin-letter-symbol" aria-hidden="true">❦</span><h2 id="login-title">新人管理入口</h2><p>使用已获授权的管理员邮箱登录。<br>完整联系方式只在这里展示。</p><p class="admin-small">登录状态只保留在当前页面；刷新或关闭后，需要重新登录。</p></div><form id="admin-login-form" method="post" novalidate><label>管理员邮箱<input name="email" type="email" autocomplete="username" inputmode="email" maxlength="254" required placeholder="填写管理员邮箱"></label><label>密码<input name="password" type="password" autocomplete="current-password" maxlength="256" required placeholder="填写登录密码"></label><p class="admin-login-status" id="admin-login-status" role="status" aria-live="polite"></p><button class="admin-button admin-button-red" id="admin-login-button" type="submit" disabled>登录管理页</button></form></section>
+
+    <section id="admin-dashboard" hidden aria-labelledby="dashboard-title">
+      <div class="admin-dashboard-heading"><div><p class="admin-eyebrow">GUESTS & WISHES</p><h2 id="dashboard-title">宾客与祝福</h2></div><p id="admin-updated-at"></p></div>
+      <div class="admin-stats" aria-label="全部记录统计"><div><span>出席回复</span><strong id="stat-responses">—</strong></div><div><span>确认赴约</span><strong id="stat-attending">—</strong></div><div><span>预计到场人数</span><strong id="stat-people">—</strong></div><div><span>公开祝福</span><strong id="stat-wishes">—</strong></div></div>
+      <div class="admin-toolbar"><label class="admin-search"><span class="admin-sr-only">搜索姓名、完整手机号或留言</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="admin-search" type="search" autocomplete="off" placeholder="搜索姓名、完整手机号或留言"></label><label class="admin-filter"><span class="admin-sr-only">筛选记录</span><select id="admin-filter"><option value="all">全部记录</option><option value="rsvp">出席登记</option><option value="yes">确认赴约</option><option value="maybe">稍后确认</option><option value="no">无法到场</option><option value="wish">单独祝福</option><option value="public">公开祝福</option></select></label><button class="admin-button admin-button-outline" id="admin-refresh" type="button">刷新</button><button class="admin-button admin-button-red" id="admin-export" type="button">导出全部 CSV</button></div>
+      <div class="admin-list-caption"><p id="admin-list-count">正在读取记录…</p><p>完整手机号仅供新人联络使用。</p></div>
+      <p class="admin-load-status" id="admin-load-status" role="status" aria-live="polite" hidden></p>
+      <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th scope="col">称呼与联系方式</th><th scope="col">出席情况</th><th scope="col">祝福</th><th scope="col">提交时间</th><th scope="col">操作</th></tr></thead><tbody id="admin-table-body"></tbody></table><div class="admin-empty" id="admin-empty" hidden><span aria-hidden="true">❧</span><h3>还没有记录</h3><p>亲友提交后，回复和祝福会出现在这里。</p></div></div>
+      <div class="admin-pagination"><button type="button" class="admin-button admin-button-outline" id="admin-prev">上一页</button><span id="admin-page-state">第 1 页</span><button type="button" class="admin-button admin-button-outline" id="admin-next">下一页</button></div>
+    </section>
+  </main>
+  <footer class="admin-footer">一封喜帖，一份心意。</footer>
+
+  <dialog class="admin-delete-dialog" id="admin-delete-dialog" aria-labelledby="delete-title"><h2 id="delete-title">删除这条记录？</h2><p id="admin-delete-summary"></p><p class="admin-delete-note">删除后，这条出席回复或祝福将从登记记录中移除；公开的祝福也会一并移除。</p><p id="admin-delete-status" role="status" aria-live="polite"></p><div class="admin-dialog-actions"><button type="button" class="admin-button admin-button-outline" id="admin-delete-cancel">保留记录</button><button type="button" class="admin-button admin-button-red" id="admin-delete-confirm">确认删除</button></div></dialog>
+  <div class="admin-toast" id="admin-toast" role="status" aria-live="polite"></div>
+</body>
+</html>

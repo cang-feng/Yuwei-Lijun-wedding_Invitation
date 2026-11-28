@@ -1,0 +1,212 @@
+{
+  "database": "postgres (PostgreSQL) 16.2",
+  "mode": "PostgreSQL single-user; actual SQL privileges and RLS; simulated Supabase auth.uid claim",
+  "passed": 48,
+  "failed": 0,
+  "external_supabase_deployed": false,
+  "tests": [
+    {
+      "test": "anon cannot read private submissions",
+      "passed": true
+    },
+    {
+      "test": "anon cannot read private admin_users",
+      "passed": true
+    },
+    {
+      "test": "anon cannot read private request_receipts",
+      "passed": true
+    },
+    {
+      "test": "anon cannot insert raw data",
+      "passed": true
+    },
+    {
+      "test": "anon cannot change or delete raw data",
+      "passed": true
+    },
+    {
+      "test": "anon cannot call private helpers",
+      "passed": true
+    },
+    {
+      "test": "anon cannot list administrator data",
+      "passed": true
+    },
+    {
+      "test": "anon cannot delete through administrator RPC",
+      "passed": true
+    },
+    {
+      "test": "authenticated cannot read private submissions",
+      "passed": true
+    },
+    {
+      "test": "authenticated cannot read private admin_users",
+      "passed": true
+    },
+    {
+      "test": "authenticated cannot read private request_receipts",
+      "passed": true
+    },
+    {
+      "test": "authenticated cannot insert raw data",
+      "passed": true
+    },
+    {
+      "test": "authenticated cannot change or delete raw data",
+      "passed": true
+    },
+    {
+      "test": "authenticated cannot call private helpers",
+      "passed": true
+    },
+    {
+      "test": "authenticated cannot list administrator data",
+      "passed": true
+    },
+    {
+      "test": "authenticated cannot delete through administrator RPC",
+      "passed": true
+    },
+    {
+      "test": "anon with a claimed admin UUID still lacks admin EXECUTE",
+      "passed": true
+    },
+    {
+      "test": "PUBLIC/outsider has no RPC execute grant",
+      "passed": true
+    },
+    {
+      "test": "RLS still denies rows if SELECT is accidentally granted",
+      "passed": true
+    },
+    {
+      "test": "all private tables have RLS and RPC search_path is fixed",
+      "passed": true
+    },
+    {
+      "test": "no implicit PUBLIC execute or browser table privileges remain",
+      "passed": true
+    },
+    {
+      "test": "phone masks hide at least three digits for every accepted length",
+      "passed": true
+    },
+    {
+      "test": "public response contains exactly safe fields and masked phones",
+      "passed": true
+    },
+    {
+      "test": "public pagination and empty pages",
+      "passed": true
+    },
+    {
+      "test": "identical request retries are idempotent and return only acknowledgement",
+      "passed": true
+    },
+    {
+      "test": "request UUID cannot overwrite or reveal a different payload",
+      "passed": true
+    },
+    {
+      "test": "consent is required",
+      "passed": true
+    },
+    {
+      "test": "honeypot is rejected",
+      "passed": true
+    },
+    {
+      "test": "whitespace-only honeypot is also rejected",
+      "passed": true
+    },
+    {
+      "test": "empty wish message is rejected",
+      "passed": true
+    },
+    {
+      "test": "empty name is rejected",
+      "passed": true
+    },
+    {
+      "test": "overlong name is rejected",
+      "passed": true
+    },
+    {
+      "test": "overlong message is rejected",
+      "passed": true
+    },
+    {
+      "test": "invalid phone characters are rejected",
+      "passed": true
+    },
+    {
+      "test": "short phone is rejected",
+      "passed": true
+    },
+    {
+      "test": "null request UUID is rejected",
+      "passed": true
+    },
+    {
+      "test": "unknown kind is rejected",
+      "passed": true
+    },
+    {
+      "test": "RSVP phone is required",
+      "passed": true
+    },
+    {
+      "test": "RSVP attendance is validated",
+      "passed": true
+    },
+    {
+      "test": "RSVP guest upper limit is enforced",
+      "passed": true
+    },
+    {
+      "test": "nonattendance must use zero guests",
+      "passed": true
+    },
+    {
+      "test": "authenticated non-admin can submit only ordinary public input",
+      "passed": true
+    },
+    {
+      "test": "administrator receives full records and correct global stats",
+      "passed": true
+    },
+    {
+      "test": "administrator still cannot read original tables directly",
+      "passed": true
+    },
+    {
+      "test": "administrator deletion removes data and retries cannot restore it",
+      "passed": true
+    },
+    {
+      "test": "per-phone rate limit is enforced and identical retries are exempt",
+      "passed": true
+    },
+    {
+      "test": "global rate limit uses PostgREST HTTP 429 SQLSTATE",
+      "passed": true
+    },
+    {
+      "test": "removed whitelist membership immediately revokes admin access",
+      "passed": true
+    }
+  ],
+  "verified_at": "2026-11-28",
+  "files_sha256": {
+    "backend/01-setup.sql": "f3130c4ec5adc9489e2f897316710cfc5efab002611f142f918526f6e5f3635c",
+    "backend/02-admin.sql": "fe07adac214c64a8043b9b5251702adf6ea30b052113a6bda2a3a90a62f44fa1",
+    "tests/backend-authorization.py": "21741076f5db146fd893f95882474a449143d277bf6114c21f1ea898c8a0c563"
+  },
+  "limitations": [
+    "Local Supabase auth.uid() claim fixture; no live JWT/Auth verification.",
+    "PostgreSQL single-user SQL/RLS/ACL checks; no external HTTP/PostgREST deployment or browser-to-Supabase integration tested.",
+    "Concurrent network requests were not exercised."
+  ]
+}

@@ -1,63 +1,128 @@
-婚礼请帖 v2｜GitHub Pages 使用说明
+婚礼请帖 v3｜GitHub Pages 升级说明
+版本日期：2026-11-28
 
-一、先认识三个位置
+先看这里
 
-你的仓库：
+这是已有婚礼请帖的升级包，新增农历显示、祝福墙、出席登记和管理员页面。
+为了保护你已经填好的姓名、婚期和酒店，交付 ZIP 特意不包含 config.js，只提供空白的 config.example.js。
+升级时保留 GitHub 仓库现有的 config.js，以及你已上传的照片和音乐。不要删除原仓库文件，不要把 config.example.js 改名后覆盖已有资料。
+
+农历和新版版面上传后即可使用。宾客共同留言、出席资料保存及管理员登录，需要先按 backend/接入说明.txt 手动配置数据库；未接入时页面显示“暂未开放登记”，不会假装保存成功。无需安装 ChatGPT 插件。
+
+一、你的三个入口
+
+仓库（上传和修改文件）：
 https://github.com/cang-feng/Yuwei-Lijun-wedding_Invitation
 
-预计请帖网址：
+预计宾客请帖：
 https://cang-feng.github.io/Yuwei-Lijun-wedding_Invitation/
 
-预计编辑页：
+预计婚礼资料编辑页：
 https://cang-feng.github.io/Yuwei-Lijun-wedding_Invitation/edit.html
 
-以上网址按用户名和仓库名推导，最终以 Settings → Pages 显示的地址为准。当前未核实仓库文件及部署状态，不能仅凭已有仓库就判断请帖已经上线。
+预计宾客管理页：
+https://cang-feng.github.io/Yuwei-Lijun-wedding_Invitation/admin.html
 
-二、先在电脑上填好资料
+以上 Pages 地址按用户名与仓库名推导，以 Settings → Pages 显示的实际地址为准。本次没有直接修改你的 GitHub 仓库，也没有核实线上部署完成。
 
-1. 解压整个压缩包，双击 edit.html 打开可视化编辑器。
-2. 填写新人姓名、日期、迎宾及仪式等时间、酒店、宴会厅、详细地址；按需调整配色、邀请文案、照片路径和音乐。查看实时预览，检查文字是否正确。
-3. “保存本机草稿”只保存在当前浏览器，不会修改 GitHub，也不会更新亲友打开的页面。换设备或清理浏览器数据后，草稿可能不在。
-4. 完成后导出 config.js，把下载文件放回解压目录，覆盖原来的同名文件。如果下载名变成 config (1).js，请先改回 config.js。
+二、把现有网站升级到 v3
 
-核心流程：编辑资料 → 导出 config.js → 覆盖同名文件 → 上传 GitHub 并提交 → 等待部署完成。
+1. 先在 GitHub 仓库确认根目录有你现在使用的 config.js；可以下载一份备份。保留现有照片、音乐等文件。
+2. 解压 wedding-github-pages.zip。打开仓库 Code 页面，选择 Add file → Upload files。
+3. 上传解压后的全部文件及 assets、backend 等文件夹，覆盖同名文件。上传的是文件内容，不是 ZIP；不要多套一层 wedding-github-pages 文件夹。仓库首页应直接看到 index.html、edit.html 和 admin.html。
+4. 因本包没有 config.js，已有婚礼资料会保留。config.example.js 是空白参考，现有网站无需使用它。若你已自行接入过后台，也保留自己填写的 backend-config.js，不要用本包的空白版本覆盖。
+5. Commit changes 到 Pages 当前发布的分支（常见为 main）。已经启用的 Pages 设置无需重建；等待部署成功后刷新正式网页。若仍显示旧版，可按 Ctrl+F5 或用无痕窗口检查。
+6. 打开 edit.html，确认当前姓名、婚期和酒店仍正确；选择公历日期后应看到农历预览。到正式请帖末尾检查新祝福区。
 
-尚未确定的项目可暂时保留“待填写”，不要用示例日期或酒店代替真实安排。正式发布前，再逐项补齐并核对。
+如果你尚未上传过旧版：先复制 config.example.js 为 config.js，再打开 edit.html 填写真实资料，导出 config.js 放回目录，最后一并上传。
 
-三、首次发布，或从旧版升级
+如果 Pages 尚未启用：进入 Settings → Pages → Build and deployment，Source 选择 Deploy from a branch，Branch 选择实际发布分支，文件夹选择 /(root)，保存。最终将 Pages 给出的请帖网址发给亲友，不要发送仓库或 settings/pages 地址。
 
-1. 免费使用 GitHub Pages 时，将仓库设为 Public（公开仓库）。
-2. 打开仓库的 Code 页面，选择 Add file → Upload files；空仓库可点 uploading an existing file。
-3. 上传解压后这一层的全部文件及 assets 文件夹，包括 index.html、edit.html、config.js 和其余随包文件。不要只上传 ZIP，也不要把外层文件夹一起套进去。打开仓库首页应直接看到 index.html。
-4. 填写提交说明，例如“更新婚礼请帖”，提交到准备发布的分支。通常是 main；若另建分支，需要合并到发布分支后才更新网站。
-5. 打开 Settings → Pages。在 Build and deployment 下选择：Source 为 Deploy from a branch；Branch 为 main（默认分支不同则选实际分支）；文件夹选 /(root)，点击 Save。
-6. 等 GitHub 显示部署成功，再打开 Pages 给出的正式网址。检查姓名、时间、地点和手机效果后，将此网址发给亲友；不要发送仓库或 settings/pages 地址。
+三、公历与农历怎么修改
 
-正式发出前，建议用手机实际打开一次，依次检查邀请函、音乐、时间和场地；如填写了地图导航链接，也要确认打开的是正确酒店。
+编辑页的“婚礼日期”处现在同时提供：
+• 公历日期输入框（北京时间的婚礼日期）；
+• 自动生成的农历日期预览；
+• “显示农历日期”开关；
+• “手动调整农历文字”，可填写自己习惯的表达。
 
-四、以后如何修改
+例如公历 2027-01-30 自动对应“丙午年腊月廿三”。首页、婚礼日期卡片和邀请函弹窗同步显示。
 
-方式 A：打开本地 edit.html，或访问已部署网址末尾的 /edit.html；修改、导出 config.js，再通过仓库的 Upload files 覆盖根目录同名文件并 Commit。部署完成后，亲友看到的内容才会更新。
+自动换算范围为 2025-01-01 至 2030-12-31，使用香港天文台公布的历表，包含闰月，不依赖浏览器农历算法。超出范围可以手动填写，不会猜测日期。
 
-方式 B：在 GitHub 中打开 config.js，点击铅笔图标编辑并提交。资料集中在这个文件里，无需修改负责页面渲染的 script.js。
+在 config.js 中，对应字段是：
+  date: 公历日期，格式 YYYY-MM-DD
+  lunarDate: 农历手动文字；留空时自动换算
+  showLunarDate: true 表示显示，false 表示隐藏
 
-编辑器不会直接写入 GitHub，不要求填写 token，也没有管理员登录功能。真正更新网站仍需你登录 GitHub，使用仓库写入权限提交文件。
+旧 config.js 没有新增字段也兼容，默认自动显示农历。若改了公历日期，请留意此前填写的手动农历文字；清空手动文字即可恢复自动换算。
 
-五、照片与音乐
+四、以后自己修改婚礼资料
 
-照片可先放入 assets/photos/，例如 photo-01.jpg，在编辑器填写 assets/photos/photo-01.jpg；自选音乐可放入 assets/，填写 assets/music.mp3。使用相对路径，不要填写 C:\ 或手机相册路径。文件名、扩展名及大小写必须一致，并把新增媒体文件一并上传。
+推荐流程：打开正式网站的 edit.html → 修改 → 检查实时预览 → 导出 config.js → 在 GitHub 上传并覆盖同名文件 → Commit → 等待部署。
 
-没有照片可保留插画。音乐可关闭；开启但不填自选文件时，使用内置旋律。本版没有宾客回执后台，不会自动收集出席人数。
+“保存本机草稿”只保存在当前浏览器，不会更新 GitHub；换设备或清理浏览器后可能丢失。编辑器不会直接写入仓库，正式修改仍通过你的 GitHub 写入权限提交。
 
-六、常见问题
+也可在 GitHub 打开 config.js，点击铅笔图标直接修改文字并提交。姓名、婚期、酒店、文案、配色、照片和音乐集中在这个文件里。
 
-• Pages 中没有 main：先上传文件并完成首次提交，分支才会出现。
-• 网页显示 404：检查发布分支、/(root) 和根目录的 index.html，确认没有多套一层文件夹，并查看部署是否完成。
-• 修改后仍是旧内容：确认上传的是 config.js、已经提交到发布分支；等 GitHub 部署完成后按 Ctrl+F5 强制刷新。
-• 图片或音乐不显示：检查相对路径，以及相应文件是否已上传；网页上传单个文件上限为 25 MiB。
+edit.html 是编辑公开婚礼资料的工具，admin.html 是管理私密宾客资料的入口，两者用途不同。编辑页不保存也不授予数据库管理权限。
+
+五、开通宾客留言和出席登记
+
+完整逐步操作见 backend/接入说明.txt，主要是：
+1. 在 Supabase 网站手动创建独立免费项目。
+2. 在 SQL Editor 执行 backend/01-setup.sql。
+3. 在 Authentication → Users 创建你自己的 Auth 邮箱用户。
+4. 在 backend/02-admin.sql 填入这个用户的 UUID，再在 SQL Editor 执行授权。
+5. 把 Project URL 与 Publishable key 写入 backend-config.js，上传 GitHub。
+6. 用正式请帖提交测试记录，再登录 admin.html 核对、删除测试记录后正式使用。
+
+只把公开 Publishable key 放进 backend-config.js。管理员密码、数据库密码、secret key 和 service_role key 都不能上传仓库。管理员登录使用项目内 Auth 用户，不是 GitHub 密码，也不是数据库密码。
+
+本次提供了完整代码和本地测试，但没有替你创建服务账号或部署真实数据库。按上述步骤接入后，才具备跨手机、跨浏览器的共享保存能力。GitHub Pages 只提供静态页面托管。
+
+六、亲友与新人分别能看到什么
+
+宾客：
+• 可单独留言，也可登记是否出席及人数。
+• 不勾选公开时，留言只给新人看。
+• 勾选公开且填写了祝福时，公开墙显示称呼、留言、提交日期；出席登记还显示服务器打码后的号码，例如 138****8000。
+• 完整手机号、是否出席及人数不会通过公开接口返回。称呼和留言正文会按公开意愿展示，所以不要把电话或住址另写进祝福内容。
+
+管理员：
+• 使用已授权邮箱与密码登录 admin.html，查看完整手机号、登记详情和全部留言。
+• 支持按姓名、完整手机号、留言搜索；按出席情况、祝福类型筛选。
+• 支持确认后删除记录、导出全部 CSV。
+• “出席回复”为登记条数，“确认赴约”为确认登记条数，“预计到场人数”为这些登记人数之和，“公开祝福”为公开留言条数；不自动按手机号合并重复登记。
+• 刷新、关闭或退出管理页后，需要重新登录。导出的 CSV 含完整联系方式，请自行妥善保存，不要把它上传到公开仓库。
+
+删除会移除正文记录和对应公开祝福。系统仅保留不含原文的请求摘要用于避免旧请求重试后恢复记录。公开留言本版为宾客勾选后直接展示，未设置人工先审后发；如遇不合适留言，可由你删除。
+
+七、照片与音乐
+
+照片可放 assets/photos/photo-01.jpg，音乐可放 assets/music.mp3，在编辑器填写对应相对路径，并上传实际文件。不要填写电脑 C:\ 路径或手机相册路径，文件名、扩展名和大小写须一致。没有照片可继续保留插画。
+
+八、排错与上线前检查
+
+• 404：检查 Pages 分支、/(root)、根目录 index.html 和部署状态。
+• 农历不出现：检查 showLunarDate 开关、有效婚期和自动换算范围；确认 lunar.js 已上传。
+• 资料恢复空白：检查原 config.js 是否仍在，是否误用 config.example.js 覆盖；可从 GitHub 提交历史恢复。
+• 暂未开放登记：先完成后台接入，检查 backend-config.js 是否已部署。
+• 登录失败或没有权限：核对项目内 Auth 用户、邮箱确认状态与 UUID 白名单，详见后台接入说明。
+• 免费项目暂停：Supabase Free 项目一周活动不足可能暂停；正式发帖前和婚礼临近时检查控制台，必要时恢复后重新验证。免费规则可能变化，不保证持续在线。
+
+首次正式发给亲友前，用自己的手机检查姓名、婚期、公历农历、酒店、导航与媒体。后台接入后，验证一条公开祝福和一条私密出席记录，再用管理页核对完整号码与删除效果。
+
+九、验证范围
+
+本版已检查电脑与 390px 手机宽度的版面、农历自动/手动/隐藏、旧配置兼容、公开数据过滤、管理页的模拟登录/搜索/导出/删除/退出，以及本地 PostgreSQL 的实际权限与 RLS。
+backend/TEST-RESULTS.json 记录 48 项数据库测试及验证边界。tests/ 内包含农历、客户端及后台测试源码。真实 Supabase Auth、JWT、PostgREST 网络和 GitHub 线上部署，须在接入你的项目后完成实际联调；本地模拟界面测试不是线上已接通的证明。
 
 官方参考：
-配置 Pages 发布来源：
+GitHub Pages 发布来源：
 https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
-向仓库上传文件：
+GitHub 上传文件：
 https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository
+香港天文台 2027 年公历与农历对照：
+https://www.hko.gov.hk/tc/gts/time/calendar/text/files/T2027c.txt
+Supabase 公开 key 与后台配置、免费规则：详见 backend/接入说明.txt 文末。

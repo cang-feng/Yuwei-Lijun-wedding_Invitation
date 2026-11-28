@@ -30,11 +30,11 @@
 
   function showErrors(errors) {
     const list = $('#validation-list');
-    const labels = { groom: '新郎姓名', bride: '新娘姓名', city: '婚礼城市', venue: '酒店或场地名称', hall: '宴会厅', address: '详细地址', contactName: '联系人称呼', contactPhone: '联系电话', siteTitle: '浏览器标题', headlineLine1: '封面标题第一行', headlineLine2: '封面标题第二行', subtitle: '封面短句', invitationSalutation: '邀请函称呼', invitationText: '邀请函正文', closingTitle: '结尾标题', closingText: '结尾短句', mapUrl: '地图导航链接', coverImage: '封面照片', musicUrl: '自选音乐', showDraftBadge: '初稿提示开关', musicEnabled: '音乐开关' };
+    const labels = { groom: '新郎姓名', bride: '新娘姓名', city: '婚礼城市', venue: '酒店或场地名称', hall: '宴会厅', address: '详细地址', contactName: '联系人称呼', contactPhone: '联系电话', siteTitle: '浏览器标题', headlineLine1: '封面标题第一行', headlineLine2: '封面标题第二行', subtitle: '封面短句', invitationSalutation: '邀请函称呼', invitationText: '邀请函正文', closingTitle: '结尾标题', closingText: '结尾短句', mapUrl: '地图导航链接', coverImage: '封面照片', musicUrl: '自选音乐', showDraftBadge: '初稿提示开关', musicEnabled: '音乐开关', lunarDate: '农历日期', showLunarDate: '农历显示开关' };
     list.replaceChildren();
     errors.forEach(message => {
       const item = document.createElement('li');
-      item.textContent = String(message).replace(/\b(groom|bride|city|venue|hall|address|contactName|contactPhone|siteTitle|headlineLine1|headlineLine2|subtitle|invitationSalutation|invitationText|closingTitle|closingText|mapUrl|coverImage|musicUrl|showDraftBadge|musicEnabled)\b/g, key => labels[key]);
+      item.textContent = String(message).replace(/\b(groom|bride|city|venue|hall|address|contactName|contactPhone|siteTitle|headlineLine1|headlineLine2|subtitle|invitationSalutation|invitationText|closingTitle|closingText|mapUrl|coverImage|musicUrl|showDraftBadge|musicEnabled|lunarDate|showLunarDate)\b/g, key => labels[key]);
       list.appendChild(item);
     });
     $('#validation-panel').hidden = errors.length === 0;
@@ -59,8 +59,18 @@
     label.classList.toggle('over-limit', count > 6);
   }
 
+  function updateLunarPreview() {
+    const date = form.elements.date.value;
+    const custom = form.elements.lunarDate.value.trim().replace(/^农历\s*/, '');
+    const automatic = window.WeddingLunar ? window.WeddingLunar.getLunarDate(date) : '';
+    const display = custom || automatic;
+    $('#lunar-auto').textContent = display ? `农历 ${display}` : date ? '请手动填写农历日期' : '选择公历日期后显示';
+    $('#lunar-status').textContent = !form.elements.showLunarDate.checked ? '当前关闭农历显示。' : custom ? '当前使用你手动填写的农历文字。' : automatic ? '农历已自动换算，将同步到封面、日期卡片和邀请函。' : date ? '自动换算支持 2025—2030 年；其他日期请展开下方手动填写。' : '公历和农历会一起显示。';
+  }
+
   function markChanges() {
     updatePhotoCount();
+    updateLunarPreview();
     const current = fingerprint(rawFormConfig());
     const initial = fingerprint(publishedConfig);
     $('#change-state').textContent = current === initial ? (isFile ? '随包配置 · 尚未修改' : '已发布配置 · 尚未修改') : current === lastExported ? '配置已导出 · 待上传' : '正在编辑 · 尚未上传';
