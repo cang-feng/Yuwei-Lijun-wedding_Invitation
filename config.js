@@ -22,7 +22,7 @@ window.WEDDING_CONFIG = {
   "date": "2027-01-30",
   "welcomeTime": "10:30",
   "ceremonyTime": "11:28",
-  "banquetTime": "12:30",
+  "banquetTime": "12:00",
   "themeColor": "#8c2535",
   "showDraftBadge": true,
   "musicEnabled": true,
