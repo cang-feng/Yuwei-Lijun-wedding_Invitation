@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#8c2535">
+  <meta name="robots" content="noindex,nofollow">
+  <title>编辑我们的喜帖 · 囍逢良辰</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="editor.css">
+  <script src="config.js" defer></script>
+  <script src="config-utils.js" defer></script>
+  <script src="editor.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#editor-form">跳到编辑表单</a>
+  <header class="editor-header">
+    <a class="editor-brand" href="index.html" target="_blank" rel="noopener"><span class="brand-seal" aria-hidden="true">囍</span><span>囍逢良辰<small>我们的请帖编辑室</small></span></a>
+    <div class="header-links"><a href="#publish-help">上传步骤</a><a href="index.html" target="_blank" rel="noopener">打开请帖</a></div>
+  </header>
+
+  <main class="editor-shell">
+    <section class="editor-intro" aria-labelledby="editor-title">
+      <p class="eyebrow">MAKE IT YOURS</p><h1 id="editor-title">把这封喜帖，<br class="intro-break">写成你们的故事。</h1>
+      <p>在这里修改信息、查看效果。完成后下载 <strong>config.js</strong>，上传到 GitHub 替换同名文件，线上请帖才会更新。</p>
+      <div class="working-note" role="note"><span class="note-icon" aria-hidden="true">✧</span><span>编辑和本机草稿只保存在当前设备，不会自动修改线上网页。</span></div>
+    </section>
+
+    <div class="mobile-view-switch" role="group" aria-label="切换编辑或预览"><button type="button" id="show-editor" aria-pressed="true">填写信息</button><button type="button" id="show-preview" aria-pressed="false">查看预览</button></div>
+
+    <div class="editor-layout">
+      <div class="form-column" id="form-panel">
+        <div class="validation-panel" id="validation-panel" hidden role="status" aria-live="polite"><strong>请检查这些信息</strong><ul id="validation-list"></ul><p>修改后会自动重新检查，预览保留最近一次有效内容。</p></div>
+        <noscript><p class="load-error">请在浏览器中启用 JavaScript 后使用编辑器。</p></noscript>
+        <form id="editor-form" novalidate>
+          <fieldset class="form-section"><legend><span>新人和婚礼</span><small>THE CELEBRATION</small></legend>
+            <p class="section-hint">还没确定的内容可以留空，页面会显示“待填写”。</p>
+            <div class="field-grid">
+              <label class="field">新郎姓名<input name="groom" data-config="groom" type="text" autocomplete="off" placeholder="填写新郎姓名" maxlength="30"></label>
+              <label class="field">新娘姓名<input name="bride" data-config="bride" type="text" autocomplete="off" placeholder="填写新娘姓名" maxlength="30"></label>
+              <label class="field field-wide">婚礼日期<span class="field-help">公历日期，北京时间</span><input name="date" data-config="date" type="date"></label>
+            </div>
+            <div class="field-grid time-grid"><label class="field">迎宾时间<input name="welcomeTime" data-config="welcomeTime" type="time" step="60"></label><label class="field">仪式时间<input name="ceremonyTime" data-config="ceremonyTime" type="time" step="60"></label><label class="field">开席时间<input name="banquetTime" data-config="banquetTime" type="time" step="60"></label></div>
+            <label class="check-field"><input name="showDraftBadge" data-config="showDraftBadge" type="checkbox"><span>显示“设计初稿”提示<small>婚礼信息确认后，可以取消勾选。</small></span></label>
+          </fieldset>
+
+          <fieldset class="form-section"><legend><span>赴约地点</span><small>MEET YOU HERE</small></legend>
+            <div class="field-grid">
+              <label class="field">婚礼城市<input name="city" data-config="city" type="text" autocomplete="off" placeholder="例如：长沙" maxlength="60"></label>
+              <label class="field">酒店或场地名称<input name="venue" data-config="venue" type="text" autocomplete="off" maxlength="120" placeholder="填写真实场地名称"></label>
+              <label class="field field-wide">宴会厅<input name="hall" data-config="hall" type="text" autocomplete="off" placeholder="例如：三楼宴会厅" maxlength="60"></label>
+              <label class="field field-wide">详细地址<textarea name="address" data-config="address" rows="2" placeholder="填写完整地址，方便亲友赴约" maxlength="240"></textarea></label>
+              <label class="field field-wide">地图导航链接<span class="field-help">从地图应用复制 HTTPS 链接；留空时不显示导航按钮。</span><input name="mapUrl" data-config="mapUrl" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://..." maxlength="2000"></label>
+              <label class="field">联系人称呼<input name="contactName" data-config="contactName" type="text" autocomplete="off" placeholder="例如：新郎 / 新娘 / 家人" maxlength="30"></label>
+              <label class="field">联系电话<span class="field-help">填写后会出现在请帖中；不需要可留空。</span><input name="contactPhone" data-config="contactPhone" type="tel" inputmode="tel" autocomplete="off" maxlength="32" placeholder="填写可公开给宾客的号码"></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section"><legend><span>写给亲友的话</span><small>A LETTER OF LOVE</small></legend>
+            <div class="field-grid">
+              <label class="field field-wide">浏览器标题<input name="siteTitle" data-config="siteTitle" type="text" placeholder="囍逢良辰 · 婚礼请帖" maxlength="72"></label>
+              <label class="field">封面标题 · 第一行<input name="headlineLine1" data-config="headlineLine1" type="text" placeholder="良辰已许" maxlength="8"></label>
+              <label class="field">封面标题 · 第二行<input name="headlineLine2" data-config="headlineLine2" type="text" placeholder="邀你同喜" maxlength="8"></label>
+              <label class="field field-wide">封面短句<textarea name="subtitle" data-config="subtitle" rows="2" maxlength="180"></textarea></label>
+              <label class="field field-wide">邀请函称呼<input name="invitationSalutation" data-config="invitationSalutation" type="text" placeholder="亲爱的家人、朋友：" maxlength="60"></label>
+              <label class="field field-wide">邀请函正文<span class="field-help">空一行即可分段；预览中可以点击信封查看邀请函。</span><textarea name="invitationText" data-config="invitationText" rows="9" maxlength="2000"></textarea></label>
+              <label class="field field-wide">结尾标题<input name="closingTitle" data-config="closingTitle" type="text" placeholder="喜悦有你，更添圆满。" maxlength="40"></label>
+              <label class="field field-wide">结尾短句<textarea name="closingText" data-config="closingText" rows="2" maxlength="240"></textarea></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section"><legend><span>照片、配色和音乐</span><small>YOUR FINISHING TOUCH</small></legend>
+            <div class="field-grid">
+              <label class="field field-wide">封面照片<span class="field-help">留空保留双燕花枝插画。可填 HTTPS 图片地址，或 assets/cover.jpg 这样的相对路径。</span><input name="coverImage" data-config="coverImage" type="text" autocomplete="off" spellcheck="false" placeholder="assets/cover.jpg" maxlength="1500"></label>
+              <label class="field field-wide">相册照片<span class="field-help">最多 6 张，每行一个图片路径或 HTTPS 地址。照片文件要另外上传到仓库的 assets 文件夹。</span><textarea name="photoUrls" data-config="photoUrls" rows="5" spellcheck="false" placeholder="assets/photo-1.jpg&#10;assets/photo-2.jpg"></textarea><span class="photo-count" id="photo-count">0 / 6 张</span></label>
+              <div class="field field-wide"><label for="theme-color">主题颜色</label><div class="color-control"><input id="theme-color" name="themeColor" data-config="themeColor" type="color" value="#8c2535" aria-label="选择主题颜色"><input id="theme-hex" type="text" value="#8c2535" maxlength="7" spellcheck="false" aria-label="主题颜色十六进制值"><button type="button" class="text-button" id="reset-color">恢复朱砂红</button></div><span class="field-help">建议选择较深的颜色，以便文字和按钮清晰可读。</span></div>
+              <label class="check-field field-wide"><input name="musicEnabled" data-config="musicEnabled" type="checkbox"><span>显示背景音乐开关<small>访客手动点击后播放，不会自动响起。</small></span></label>
+              <label class="field field-wide">自选音乐<span class="field-help">留空使用内置轻音乐。可填 HTTPS 音频地址，或 assets/music.mp3；音频文件需另外上传。</span><input name="musicUrl" data-config="musicUrl" type="text" autocomplete="off" spellcheck="false" placeholder="assets/music.mp3" maxlength="1500"></label>
+            </div>
+          </fieldset>
+        </form>
+
+        <section class="form-section save-section" aria-labelledby="save-title"><h2 id="save-title">保存与备份</h2><p class="section-hint">本机草稿方便下次接着编辑。下载的配置文件可以备份，也可用于更新线上请帖。</p>
+          <div class="button-row"><button type="button" class="button button-outline" id="save-draft">保存本机草稿</button><button type="button" class="button button-quiet" id="restore-draft">恢复本机草稿</button></div>
+          <p class="draft-state" id="draft-state" role="status" aria-live="polite">正在检查本机草稿…</p>
+          <div class="secondary-actions"><button type="button" class="text-button" id="restore-published">恢复已发布配置</button><button type="button" class="text-button" id="import-config">导入 config.js</button><button type="button" class="text-button" id="copy-config">复制配置代码</button></div>
+          <input id="import-file" type="file" accept=".js,text/javascript,application/javascript,text/plain" hidden>
+        </section>
+
+        <section class="publish-help" id="publish-help" aria-labelledby="help-title"><p class="eyebrow">READY TO SHARE</p><h2 id="help-title">让修改出现在正式请帖里</h2>
+          <ol><li><strong>检查预览，下载配置。</strong>点击“下载 config.js”，保存到电脑。</li><li><strong>打开你的 GitHub 仓库。</strong>选择 <span lang="en">Add file → Upload files</span>，上传刚下载的 <strong>config.js</strong> 到仓库根目录。</li><li><strong>提交替换，等待更新。</strong>点击 <span lang="en">Commit changes</span>。GitHub Pages 完成部署后，刷新正式请帖查看。</li></ol>
+          <p>如果浏览器把文件命名为 <strong>config (1).js</strong>，上传前请改回 <strong>config.js</strong>。新增的照片和音乐文件也要上传到相应位置。</p>
+          <a class="repo-link" href="https://github.com/cang-feng/Yuwei-Lijun-wedding_Invitation" target="_blank" rel="noopener noreferrer">打开我的 GitHub 仓库</a>
+        </section>
+      </div>
+
+      <aside class="preview-column" id="preview-panel" aria-labelledby="preview-title"><div class="preview-sticky"><div class="preview-heading"><div><p class="eyebrow">A LITTLE PREVIEW</p><h2 id="preview-title">这就是宾客看到的样子</h2></div><button type="button" class="icon-button" id="reload-preview" aria-label="重新载入预览"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 6v5h-5M4 18v-5h5"/><path d="M5.4 8a7 7 0 0 1 11.8-3L20 8M4 16l2.8 3A7 7 0 0 0 18.6 16"/></svg></button></div><p class="preview-state" id="preview-state" role="status" aria-live="polite">正在载入手机预览…</p><div class="phone-frame"><div class="phone-top" aria-hidden="true"><span></span></div><iframe id="preview-frame" title="婚礼请帖手机预览" src="index.html?preview=1"></iframe></div><p class="preview-caption">在预览里上下滑动，也可以拆开邀请函。<br>这是编辑预览，尚未更新线上请帖。</p></div></aside>
+    </div>
+  </main>
+
+  <div class="editor-actionbar"><div><strong id="change-state">当前文件配置</strong><span>下载配置后上传 GitHub 生效</span></div><button class="button button-red" id="export-config" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5"/></svg>下载 config.js</button></div>
+  <div class="editor-toast" id="editor-toast" role="status" aria-live="polite"></div>
+
+  <dialog class="confirm-dialog" id="replace-dialog" aria-labelledby="replace-title"><form method="dialog"><h2 id="replace-title">替换当前编辑内容？</h2><p id="replace-message">恢复配置会覆盖表单里还没有导出的修改。</p><div class="button-row"><button type="submit" class="button button-quiet" value="cancel">保留当前内容</button><button type="submit" class="button button-red" value="replace">确认恢复</button></div></form></dialog>
+</body>
+</html>

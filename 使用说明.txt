@@ -1,0 +1,63 @@
+婚礼请帖 v2｜GitHub Pages 使用说明
+
+一、先认识三个位置
+
+你的仓库：
+https://github.com/cang-feng/Yuwei-Lijun-wedding_Invitation
+
+预计请帖网址：
+https://cang-feng.github.io/Yuwei-Lijun-wedding_Invitation/
+
+预计编辑页：
+https://cang-feng.github.io/Yuwei-Lijun-wedding_Invitation/edit.html
+
+以上网址按用户名和仓库名推导，最终以 Settings → Pages 显示的地址为准。当前未核实仓库文件及部署状态，不能仅凭已有仓库就判断请帖已经上线。
+
+二、先在电脑上填好资料
+
+1. 解压整个压缩包，双击 edit.html 打开可视化编辑器。
+2. 填写新人姓名、日期、迎宾及仪式等时间、酒店、宴会厅、详细地址；按需调整配色、邀请文案、照片路径和音乐。查看实时预览，检查文字是否正确。
+3. “保存本机草稿”只保存在当前浏览器，不会修改 GitHub，也不会更新亲友打开的页面。换设备或清理浏览器数据后，草稿可能不在。
+4. 完成后导出 config.js，把下载文件放回解压目录，覆盖原来的同名文件。如果下载名变成 config (1).js，请先改回 config.js。
+
+核心流程：编辑资料 → 导出 config.js → 覆盖同名文件 → 上传 GitHub 并提交 → 等待部署完成。
+
+尚未确定的项目可暂时保留“待填写”，不要用示例日期或酒店代替真实安排。正式发布前，再逐项补齐并核对。
+
+三、首次发布，或从旧版升级
+
+1. 免费使用 GitHub Pages 时，将仓库设为 Public（公开仓库）。
+2. 打开仓库的 Code 页面，选择 Add file → Upload files；空仓库可点 uploading an existing file。
+3. 上传解压后这一层的全部文件及 assets 文件夹，包括 index.html、edit.html、config.js 和其余随包文件。不要只上传 ZIP，也不要把外层文件夹一起套进去。打开仓库首页应直接看到 index.html。
+4. 填写提交说明，例如“更新婚礼请帖”，提交到准备发布的分支。通常是 main；若另建分支，需要合并到发布分支后才更新网站。
+5. 打开 Settings → Pages。在 Build and deployment 下选择：Source 为 Deploy from a branch；Branch 为 main（默认分支不同则选实际分支）；文件夹选 /(root)，点击 Save。
+6. 等 GitHub 显示部署成功，再打开 Pages 给出的正式网址。检查姓名、时间、地点和手机效果后，将此网址发给亲友；不要发送仓库或 settings/pages 地址。
+
+正式发出前，建议用手机实际打开一次，依次检查邀请函、音乐、时间和场地；如填写了地图导航链接，也要确认打开的是正确酒店。
+
+四、以后如何修改
+
+方式 A：打开本地 edit.html，或访问已部署网址末尾的 /edit.html；修改、导出 config.js，再通过仓库的 Upload files 覆盖根目录同名文件并 Commit。部署完成后，亲友看到的内容才会更新。
+
+方式 B：在 GitHub 中打开 config.js，点击铅笔图标编辑并提交。资料集中在这个文件里，无需修改负责页面渲染的 script.js。
+
+编辑器不会直接写入 GitHub，不要求填写 token，也没有管理员登录功能。真正更新网站仍需你登录 GitHub，使用仓库写入权限提交文件。
+
+五、照片与音乐
+
+照片可先放入 assets/photos/，例如 photo-01.jpg，在编辑器填写 assets/photos/photo-01.jpg；自选音乐可放入 assets/，填写 assets/music.mp3。使用相对路径，不要填写 C:\ 或手机相册路径。文件名、扩展名及大小写必须一致，并把新增媒体文件一并上传。
+
+没有照片可保留插画。音乐可关闭；开启但不填自选文件时，使用内置旋律。本版没有宾客回执后台，不会自动收集出席人数。
+
+六、常见问题
+
+• Pages 中没有 main：先上传文件并完成首次提交，分支才会出现。
+• 网页显示 404：检查发布分支、/(root) 和根目录的 index.html，确认没有多套一层文件夹，并查看部署是否完成。
+• 修改后仍是旧内容：确认上传的是 config.js、已经提交到发布分支；等 GitHub 部署完成后按 Ctrl+F5 强制刷新。
+• 图片或音乐不显示：检查相对路径，以及相应文件是否已上传；网页上传单个文件上限为 25 MiB。
+
+官方参考：
+配置 Pages 发布来源：
+https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
+向仓库上传文件：
+https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository
